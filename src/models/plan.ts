@@ -36,7 +36,8 @@ export interface PlanAttributes {
     | "COMPLIANCE_RADAR"
     | "CONFLICT_OPTIMIZER"
     | "QUANTUM_CALCULATOR"
-    | "LEGAL_CHECK";
+    | "LEGAL_CHECK"
+    | "FIR_PDF";
   features?: string[];
   createdAt?: Date;
   updatedAt?: Date;
@@ -93,7 +94,8 @@ class Plan
     | "COMPLIANCE_RADAR"
     | "CONFLICT_OPTIMIZER"
     | "QUANTUM_CALCULATOR"
-    | "LEGAL_CHECK";
+    | "LEGAL_CHECK"
+    | "FIR_PDF";
   public features!: any;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
