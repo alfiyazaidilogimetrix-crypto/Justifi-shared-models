@@ -38,7 +38,8 @@ export interface PlanAttributes {
     | "QUANTUM_CALCULATOR"
     | "LEGAL_CHECK"
     | "FIR_PDF"
-    | "LEGAL_CLERK";
+    | "LEGAL_CLERK"
+    | "DATASET_API_MONTHLY";
   features?: string[];
   createdAt?: Date;
   updatedAt?: Date;
@@ -97,7 +98,8 @@ class Plan
     | "QUANTUM_CALCULATOR"
     | "LEGAL_CHECK"
     | "FIR_PDF"
-    | "LEGAL_CLERK";
+    | "LEGAL_CLERK"
+    | "DATASET_API_MONTHLY";
   public features!: any;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
@@ -142,7 +144,8 @@ Plan.init(
         "QUANTUM_CALCULATOR",
         "LEGAL_CHECK",
         "FIR_PDF",
-        "LEGAL_CLERK"
+        "LEGAL_CLERK",
+        "DATASET_API_MONTHLY"
       ),
       allowNull: true,
     },
