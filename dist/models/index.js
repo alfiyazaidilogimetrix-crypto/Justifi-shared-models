@@ -4,7 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ReferralCode = exports.CampaignSendLog = exports.EmailSuppression = exports.CampaignLawyer = exports.Campaign = exports.PostalCode = exports.LawyerAvailability = exports.Notification = exports.FollowUpOffer = exports.ConsultationFeedback = exports.Complaint = exports.Payment = exports.PriorityConsultation = exports.Plan = exports.IPR_Document = exports.FileShare = exports.Folder = exports.WorkspaceMember = exports.Workspace = exports.GroupMember = exports.ChatGroup = exports.MessageStatus = exports.MessageDelete = exports.MessageReply = exports.Message = exports.CallLog = exports.DcCourt = exports.DcComplex = exports.DcCaseDetail = exports.DcAdvCase = exports.District = exports.StateData = exports.Task = exports.CompanyLawyer = exports.Company = exports.CompanyRegistration = exports.File = exports.RylawChat = exports.Slot = exports.QueryResponse = exports.Ticket = exports.Query = exports.Contract = exports.LegalArea = exports.Junior = exports.Lawyer = exports.UserDetails = exports.UserRecord = exports.User = exports.sequelize = void 0;
-exports.PayoutRequest = exports.WalletTransaction = exports.ReferralUsage = void 0;
+exports.DatasetApiKey = exports.PayoutRequest = exports.WalletTransaction = exports.ReferralUsage = void 0;
 const db_1 = __importDefault(require("../config/db"));
 exports.sequelize = db_1.default;
 // ─── Model Imports ───────────────────────────────────────────────────────────
@@ -75,6 +75,8 @@ const file_share_1 = __importDefault(require("./file_share"));
 exports.FileShare = file_share_1.default;
 const ipr_1 = __importDefault(require("./ipr"));
 exports.IPR_Document = ipr_1.default;
+const dataset_api_key_1 = require("./dataset_api_key");
+Object.defineProperty(exports, "DatasetApiKey", { enumerable: true, get: function () { return dataset_api_key_1.DatasetApiKey; } });
 const plan_1 = __importDefault(require("./plan"));
 exports.Plan = plan_1.default;
 const payment_1 = __importDefault(require("./payment"));
