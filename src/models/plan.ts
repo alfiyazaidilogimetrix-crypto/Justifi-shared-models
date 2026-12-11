@@ -37,7 +37,9 @@ export interface PlanAttributes {
     | "CONFLICT_OPTIMIZER"
     | "QUANTUM_CALCULATOR"
     | "LEGAL_CHECK"
-    | "FIR_PDF";
+    | "FIR_PDF"
+    | "LEGAL_CLERK"
+    | "DATASET_API_MONTHLY";
   features?: string[];
   createdAt?: Date;
   updatedAt?: Date;
@@ -95,7 +97,9 @@ class Plan
     | "CONFLICT_OPTIMIZER"
     | "QUANTUM_CALCULATOR"
     | "LEGAL_CHECK"
-    | "FIR_PDF";
+    | "FIR_PDF"
+    | "LEGAL_CLERK"
+    | "DATASET_API_MONTHLY";
   public features!: any;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
@@ -138,7 +142,10 @@ Plan.init(
         "COMPLIANCE_RADAR",
         "CONFLICT_OPTIMIZER",
         "QUANTUM_CALCULATOR",
-        "LEGAL_CHECK"
+        "LEGAL_CHECK",
+        "FIR_PDF",
+        "LEGAL_CLERK",
+        "DATASET_API_MONTHLY"
       ),
       allowNull: true,
     },

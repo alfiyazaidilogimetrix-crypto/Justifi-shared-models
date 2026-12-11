@@ -53,6 +53,7 @@ export {
   ReferralUsage, ReferralUsageAttributes, ReferralUsageCreationAttributes,
   WalletTransaction, WalletTransactionAttributes, WalletTransactionCreationAttributes,
   PayoutRequest, PayoutRequestAttributes, PayoutRequestCreationAttributes,
+  DatasetApiKey, DatasetApiKeyAttributes, DatasetApiKeyCreationAttributes,
 } from './models';
 
 export { TestConnection } from './config/db';

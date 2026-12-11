@@ -33,6 +33,7 @@ import WorkspaceMember from './team_member';
 import Folder from './folder';
 import FileShare from './file_share';
 import IPR_Document from './ipr';
+import { DatasetApiKey, DatasetApiKeyAttributes, DatasetApiKeyCreationAttributes } from './dataset_api_key';
 import Plan from './plan';
 import Payment from './payment';
 import Complaint, { ComplaintAttributes, ComplaintCreationAttributes } from './complain';
@@ -504,4 +505,5 @@ export {
   ReferralUsage, ReferralUsageAttributes, ReferralUsageCreationAttributes,
   WalletTransaction, WalletTransactionAttributes, WalletTransactionCreationAttributes,
   PayoutRequest, PayoutRequestAttributes, PayoutRequestCreationAttributes,
+  DatasetApiKey, DatasetApiKeyAttributes, DatasetApiKeyCreationAttributes,
 };
