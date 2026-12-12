@@ -39,7 +39,8 @@ export interface PlanAttributes {
     | "LEGAL_CHECK"
     | "FIR_PDF"
     | "LEGAL_CLERK"
-    | "DATASET_API_MONTHLY";
+    | "DATASET_API_MONTHLY"
+    | "CORPUS_ITEM_DOWNLOAD";
   features?: string[];
   createdAt?: Date;
   updatedAt?: Date;
@@ -99,7 +100,8 @@ class Plan
     | "LEGAL_CHECK"
     | "FIR_PDF"
     | "LEGAL_CLERK"
-    | "DATASET_API_MONTHLY";
+    | "DATASET_API_MONTHLY"
+    | "CORPUS_ITEM_DOWNLOAD";
   public features!: any;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
@@ -145,7 +147,8 @@ Plan.init(
         "LEGAL_CHECK",
         "FIR_PDF",
         "LEGAL_CLERK",
-        "DATASET_API_MONTHLY"
+        "DATASET_API_MONTHLY",
+        "CORPUS_ITEM_DOWNLOAD"
       ),
       allowNull: true,
     },
