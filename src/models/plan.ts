@@ -40,7 +40,8 @@ export interface PlanAttributes {
     | "FIR_PDF"
     | "LEGAL_CLERK"
     | "DATASET_API_MONTHLY"
-    | "CORPUS_ITEM_DOWNLOAD";
+    | "CORPUS_ITEM_DOWNLOAD"
+    | "CASE_SYNC";
   features?: string[];
   createdAt?: Date;
   updatedAt?: Date;
@@ -101,7 +102,8 @@ class Plan
     | "FIR_PDF"
     | "LEGAL_CLERK"
     | "DATASET_API_MONTHLY"
-    | "CORPUS_ITEM_DOWNLOAD";
+    | "CORPUS_ITEM_DOWNLOAD"
+    | "CASE_SYNC";
   public features!: any;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
@@ -148,7 +150,8 @@ Plan.init(
         "FIR_PDF",
         "LEGAL_CLERK",
         "DATASET_API_MONTHLY",
-        "CORPUS_ITEM_DOWNLOAD"
+        "CORPUS_ITEM_DOWNLOAD",
+        "CASE_SYNC"
       ),
       allowNull: true,
     },
