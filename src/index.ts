@@ -12,6 +12,7 @@ export {
   QueryResponse, QueryResponseAttributes, QueryResponseCreationAttributes,
   Slot, SlotAttributes, SlotCreationAttributes,
   RylawChat, RylawChatAttributes, RylawChatCreationAttributes,
+  LegalSituation, LegalSituationAttributes, LegalSituationCreationAttributes, LegalSituationContent,
   File, FileAttributes, FileCreationAttributes,
   CompanyRegistration,
   CompanyRegistration as Company,

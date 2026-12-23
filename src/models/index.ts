@@ -12,6 +12,7 @@ import Ticket, { TicketAttributes, TicketCreationAttributes } from './tickets';
 import QueryResponse, { QueryResponseAttributes, QueryResponseCreationAttributes } from './query_response';
 import Slot, { SlotAttributes, SlotCreationAttributes } from './slot';
 import RylawChat, { RylawChatAttributes, RylawChatCreationAttributes } from './rylaw_chat';
+import LegalSituation, { LegalSituationAttributes, LegalSituationCreationAttributes, LegalSituationContent } from './legal_situation';
 import File, { FileAttributes, FileCreationAttributes } from './files';
 import CompanyRegistration from './company';
 import CompanyLawyer from './company_lawyer';
@@ -450,6 +451,10 @@ WalletTransaction.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 User.hasMany(PayoutRequest, { foreignKey: 'user_id', as: 'payoutRequests' });
 PayoutRequest.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 
+// ─── LegalSituation Associations ────────────────────────────────────────────
+LegalSituation.belongsTo(RylawChat, { foreignKey: 'source_chat_id', as: 'sourceChat', onDelete: 'SET NULL' });
+LegalSituation.belongsTo(User, { foreignKey: 'created_by', as: 'creator', onDelete: 'SET NULL' });
+
 // ─── Exports ─────────────────────────────────────────────────────────────────
 export {
   sequelize,
@@ -465,6 +470,7 @@ export {
   QueryResponse, QueryResponseAttributes, QueryResponseCreationAttributes,
   Slot, SlotAttributes, SlotCreationAttributes,
   RylawChat, RylawChatAttributes, RylawChatCreationAttributes,
+  LegalSituation, LegalSituationAttributes, LegalSituationCreationAttributes, LegalSituationContent,
   File, FileAttributes, FileCreationAttributes,
   CompanyRegistration,
   CompanyRegistration as Company,

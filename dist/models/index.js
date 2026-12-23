@@ -3,8 +3,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ReferralCode = exports.CampaignSendLog = exports.EmailSuppression = exports.CampaignLawyer = exports.Campaign = exports.PostalCode = exports.LawyerAvailability = exports.Notification = exports.FollowUpOffer = exports.ConsultationFeedback = exports.Complaint = exports.Payment = exports.PriorityConsultation = exports.Plan = exports.IPR_Document = exports.FileShare = exports.Folder = exports.WorkspaceMember = exports.Workspace = exports.GroupMember = exports.ChatGroup = exports.MessageStatus = exports.MessageDelete = exports.MessageReply = exports.Message = exports.CallLog = exports.DcCourt = exports.DcComplex = exports.DcCaseDetail = exports.DcAdvCase = exports.District = exports.StateData = exports.Task = exports.CompanyLawyer = exports.Company = exports.CompanyRegistration = exports.File = exports.RylawChat = exports.Slot = exports.QueryResponse = exports.Ticket = exports.Query = exports.Contract = exports.LegalArea = exports.Junior = exports.Lawyer = exports.UserDetails = exports.UserRecord = exports.User = exports.sequelize = void 0;
-exports.DatasetApiKey = exports.PayoutRequest = exports.WalletTransaction = exports.ReferralUsage = void 0;
+exports.CampaignSendLog = exports.EmailSuppression = exports.CampaignLawyer = exports.Campaign = exports.PostalCode = exports.LawyerAvailability = exports.Notification = exports.FollowUpOffer = exports.ConsultationFeedback = exports.Complaint = exports.Payment = exports.PriorityConsultation = exports.Plan = exports.IPR_Document = exports.FileShare = exports.Folder = exports.WorkspaceMember = exports.Workspace = exports.GroupMember = exports.ChatGroup = exports.MessageStatus = exports.MessageDelete = exports.MessageReply = exports.Message = exports.CallLog = exports.DcCourt = exports.DcComplex = exports.DcCaseDetail = exports.DcAdvCase = exports.District = exports.StateData = exports.Task = exports.CompanyLawyer = exports.Company = exports.CompanyRegistration = exports.File = exports.LegalSituation = exports.RylawChat = exports.Slot = exports.QueryResponse = exports.Ticket = exports.Query = exports.Contract = exports.LegalArea = exports.Junior = exports.Lawyer = exports.UserDetails = exports.UserRecord = exports.User = exports.sequelize = void 0;
+exports.DatasetApiKey = exports.PayoutRequest = exports.WalletTransaction = exports.ReferralUsage = exports.ReferralCode = void 0;
 const db_1 = __importDefault(require("../config/db"));
 exports.sequelize = db_1.default;
 // ─── Model Imports ───────────────────────────────────────────────────────────
@@ -30,6 +30,8 @@ const slot_1 = __importDefault(require("./slot"));
 exports.Slot = slot_1.default;
 const rylaw_chat_1 = __importDefault(require("./rylaw_chat"));
 exports.RylawChat = rylaw_chat_1.default;
+const legal_situation_1 = __importDefault(require("./legal_situation"));
+exports.LegalSituation = legal_situation_1.default;
 const files_1 = __importDefault(require("./files"));
 exports.File = files_1.default;
 const company_1 = __importDefault(require("./company"));
@@ -430,4 +432,7 @@ user_1.default.hasMany(wallet_transaction_1.default, { foreignKey: 'user_id', as
 wallet_transaction_1.default.belongsTo(user_1.default, { foreignKey: 'user_id', as: 'user' });
 user_1.default.hasMany(payout_request_1.default, { foreignKey: 'user_id', as: 'payoutRequests' });
 payout_request_1.default.belongsTo(user_1.default, { foreignKey: 'user_id', as: 'user' });
+// ─── LegalSituation Associations ────────────────────────────────────────────
+legal_situation_1.default.belongsTo(rylaw_chat_1.default, { foreignKey: 'source_chat_id', as: 'sourceChat', onDelete: 'SET NULL' });
+legal_situation_1.default.belongsTo(user_1.default, { foreignKey: 'created_by', as: 'creator', onDelete: 'SET NULL' });
 //# sourceMappingURL=index.js.map
