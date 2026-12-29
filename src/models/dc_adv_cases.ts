@@ -27,6 +27,8 @@ interface DcAdvCaseAttributes {
   bar_year?: string;
   search_type?: string;
   lawyer_id?: number;
+  // Added for user_type = 'company' case scoping
+  company_id?: number;
   request_id?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -58,6 +60,7 @@ interface DcAdvCaseCreationAttributes extends Optional<
   | 'bar_year'
   | 'search_type'
   | 'lawyer_id'
+  | 'company_id'
   | 'request_id'
 > {}
 
@@ -89,6 +92,8 @@ class DcAdvCase
   public bar_year?: string;
   public search_type?: string;
   public lawyer_id?: number;
+  // Added for user_type = 'company' case scoping
+  public company_id?: number;
   public request_id?: string;
 
   public readonly createdAt!: Date;
@@ -191,6 +196,11 @@ DcAdvCase.init(
         key: 'id',
       },
     },
+    // Added for user_type = 'company' case scoping
+    company_id: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+    },
     request_id: {
       type: DataTypes.UUID,
       allowNull: true,
@@ -215,6 +225,10 @@ DcAdvCase.init(
         unique: true,
         fields: ['cnr', 'own_complex_id'],
         name: 'uniq_adv_case',
+      },
+      {
+        fields: ['company_id'],
+        name: 'idx_dc_adv_cases_company_id',
       },
     ],
   },

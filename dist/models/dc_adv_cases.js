@@ -106,6 +106,11 @@ DcAdvCase.init({
             key: 'id',
         },
     },
+    // Added for user_type = 'company' case scoping
+    company_id: {
+        type: sequelize_1.DataTypes.INTEGER,
+        allowNull: true,
+    },
     request_id: {
         type: sequelize_1.DataTypes.UUID,
         allowNull: true,
@@ -129,6 +134,10 @@ DcAdvCase.init({
             unique: true,
             fields: ['cnr', 'own_complex_id'],
             name: 'uniq_adv_case',
+        },
+        {
+            fields: ['company_id'],
+            name: 'idx_dc_adv_cases_company_id',
         },
     ],
 });
