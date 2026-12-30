@@ -24,6 +24,7 @@ interface DcAdvCaseAttributes {
     bar_year?: string;
     search_type?: string;
     lawyer_id?: number;
+    company_id?: number;
     request_id?: string;
     createdAt: Date;
     updatedAt: Date;
@@ -31,7 +32,7 @@ interface DcAdvCaseAttributes {
 /**
  * Attributes allowed during creation
  */
-interface DcAdvCaseCreationAttributes extends Optional<DcAdvCaseAttributes, 'id' | 'cnr' | 'title' | 'date_of_decision' | 'case_number' | 'filing_number' | 'filing_year' | 'type' | 'own_district_id' | 'district_id' | 'advocate_name' | 'raw' | 'complex_id' | 'own_complex_id' | 'state_id' | 'own_state_id' | 'bar_state' | 'bar_code' | 'bar_year' | 'search_type' | 'lawyer_id' | 'request_id'> {
+interface DcAdvCaseCreationAttributes extends Optional<DcAdvCaseAttributes, 'id' | 'cnr' | 'title' | 'date_of_decision' | 'case_number' | 'filing_number' | 'filing_year' | 'type' | 'own_district_id' | 'district_id' | 'advocate_name' | 'raw' | 'complex_id' | 'own_complex_id' | 'state_id' | 'own_state_id' | 'bar_state' | 'bar_code' | 'bar_year' | 'search_type' | 'lawyer_id' | 'company_id' | 'request_id'> {
 }
 /**
  * DcAdvCase Model
@@ -58,6 +59,7 @@ declare class DcAdvCase extends Model<DcAdvCaseAttributes, DcAdvCaseCreationAttr
     bar_year?: string;
     search_type?: string;
     lawyer_id?: number;
+    company_id?: number;
     request_id?: string;
     readonly createdAt: Date;
     readonly updatedAt: Date;
